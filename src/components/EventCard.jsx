@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { CalendarDays, Crown, Heart, Users } from 'lucide-react';
 import { dateLabel, number, shortNumber } from '../api.js';
+import { assetUrl } from '../lib/assets.js';
 
 export default function EventCard({ event }) {
   const ongoing = event.status === 'ongoing';
@@ -19,12 +20,12 @@ export default function EventCard({ event }) {
       >
         <div className="event-card-media">
           <img
-            src={event.cover_image_url || '/frames/sparkle.svg'}
+            src={assetUrl(event.cover_image_url || '/frames/sparkle.svg')}
             alt=""
             width="1400"
             height="800"
             loading="lazy"
-            onError={(e) => { e.currentTarget.src = '/frames/sparkle.svg'; }}
+            onError={(e) => { e.currentTarget.src = assetUrl('/frames/sparkle.svg'); }}
           />
           <div className="event-card-badges">
             <span className={`chip ${ongoing ? 'chip-live' : 'chip-done'}`}>

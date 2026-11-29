@@ -1,5 +1,7 @@
 // Snapshot statis dari data demo server. Dipakai hanya pada build mockup.
-export const demoData = {
+import { assetUrl } from '../lib/assets.js';
+
+const rawDemoData = {
   "admins": [
     {
       "id": "1b77f656-2c2e-4310-a2dd-8751ce22abd4",
@@ -4361,3 +4363,14 @@ export const demoData = {
     }
   ]
 };
+
+const withBase = (value) => {
+  if (typeof value === 'string') return assetUrl(value);
+  if (Array.isArray(value)) return value.map(withBase);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withBase(item)]));
+  }
+  return value;
+};
+
+export const demoData = withBase(rawDemoData);

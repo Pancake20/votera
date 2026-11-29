@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { api, dateLabel, number, useFetch } from '../../api.js';
 import { useToast } from '../Toast.jsx';
+import { assetUrl } from '../../lib/assets.js';
 import AdminFormDialog from './AdminFormDialog.jsx';
 import ImageField from './ImageField.jsx';
 
@@ -10,10 +11,10 @@ const emptyForm = {
   start_date: new Date().toISOString().slice(0, 10),
   end_date: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
   app_share_percent: 30,
-  cover_image_url: '', organizer_logo_url: '/logos/little-star.svg', frame_template_url: '/frames/sparkle.svg',
+  cover_image_url: '', organizer_logo_url: assetUrl('/logos/little-star.svg'), frame_template_url: assetUrl('/frames/sparkle.svg'),
 };
 
-const FRAMES = ['/frames/sparkle.svg', '/frames/gold.svg', '/frames/floral.svg', '/frames/bloom.svg'];
+const FRAMES = ['/frames/sparkle.svg', '/frames/gold.svg', '/frames/floral.svg', '/frames/bloom.svg'].map(assetUrl);
 
 export default function EventsManager() {
   const toast = useToast();

@@ -1,6 +1,7 @@
 // Mock API untuk build statis (GitHub Pages / Vercel). Semua perubahan tersimpan
 // di memori tab dan akan kembali ke snapshot demo setelah halaman dimuat ulang.
 import { demoData } from './data.js';
+import { assetUrl } from '../lib/assets.js';
 
 const state = structuredClone(demoData);
 let adminPassword = 'votera123';
@@ -200,9 +201,9 @@ const createAdminRow = (resource, data) => {
       id: uid(), title, slug,
       description: cleanText(data.description, 1000),
       organizer_name: cleanText(data.organizer_name, 160),
-      organizer_logo_url: cleanText(data.organizer_logo_url, 500) || '/logos/little-star.svg',
-      cover_image_url: cleanText(data.cover_image_url, 500),
-      frame_template_url: cleanText(data.frame_template_url, 500) || '/frames/sparkle.svg',
+      organizer_logo_url: assetUrl(cleanText(data.organizer_logo_url, 500)) || assetUrl('/logos/little-star.svg'),
+      cover_image_url: assetUrl(cleanText(data.cover_image_url, 500)),
+      frame_template_url: assetUrl(cleanText(data.frame_template_url, 500)) || assetUrl('/frames/sparkle.svg'),
       start_date: data.start_date ? new Date(data.start_date).toISOString() : now(),
       end_date: data.end_date ? new Date(data.end_date).toISOString() : new Date(Date.now() + 30 * 86400000).toISOString(),
       status: ['draft', 'ongoing', 'completed'].includes(data.status) ? data.status : 'draft',
@@ -253,7 +254,7 @@ const handleAdmin = async (path, method, data, options) => {
   if (path === '/admin/overview') return respond(overview());
   if (path === '/admin/upload' && method === 'POST') {
     const file = options.body?.get?.('file');
-    return respond({ url: file ? URL.createObjectURL(file) : '/frames/sparkle.svg', name: file?.name || 'gambar' }, 201);
+    return respond({ url: file ? URL.createObjectURL(file) : assetUrl('/frames/sparkle.svg'), name: file?.name || 'gambar' }, 201);
   }
   if (path === '/admin/password' && method === 'PUT') {
     if (data.current_password !== adminPassword) return fail('Kata sandi saat ini salah.');
