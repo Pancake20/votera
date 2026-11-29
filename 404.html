@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Votera — Mengalihkan...</title>
+  </head>
+  <body>
+    <p>Mengalihkan ke halaman yang diminta...</p>
+    <script>
+      // GitHub Pages mengembalikan file ini untuk rute SPA yang belum ada.
+      // Arahkan ke index.html di akar site sambil menyimpan URL aslinya.
+      (function () {
+        var base = new URL('%BASE_URL%', location.href).pathname.replace(/\/$/, '');
+        var keep = base.split('/').filter(Boolean).length;
+        var target = location.pathname.split('/').slice(0, keep + 1).join('/') + '/index.html';
+        var requested = location.pathname + location.search + location.hash;
+        location.replace(target + '?redirect=' + encodeURIComponent(requested));
+      })();
+    </script>
+  </body>
+</html>
