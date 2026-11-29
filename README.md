@@ -51,6 +51,8 @@ npm start
 
 ## Deploy mockup statis (tanpa server)
 
+Demo live: **https://pancake20.github.io/votera/**
+
 Build statis menyertakan snapshot data demo di `src/mock/data.js`. Semua `/api/*` dijawab di browser, sehingga voting, gift sandbox, komentar, dan panel admin bisa dicoba tanpa backend. Perubahan hanya tersimpan di memori tab dan kembali ke data awal setelah refresh.
 
 ```bash
